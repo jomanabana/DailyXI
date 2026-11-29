@@ -1,0 +1,1109 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Daily XI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: matchday programme. Question card on the left, a live tactics-board pitch on the right; the season (table, fixtures, cup, squad) unfolds underneath. */
+:root{
+  --bg:#e8ede5; --surface:#fbfcf9; --surface-2:#f0f4ed; --ink:#10251a; --muted:#55695b; --line:#cbd6c8;
+  --pitch:#2d6944; --pitch-2:#28603e; --chalk:rgba(244,250,242,.85); --shirt:#f7f9f4; --shirt-ink:#10251a;
+  --accent:#e0ae17; --accent-ink:#1c1603; --good:#21804d; --bad:#c23a2f; --gold-row:rgba(224,174,23,.16); --red-row:rgba(194,58,47,.10);
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow","Segoe UI",system-ui,sans-serif;
+  --data:"Barlow Condensed","Arial Narrow",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1912; --surface:#14241b; --surface-2:#1a2d22; --ink:#e6eee5; --muted:#91a596; --line:#26392d;
+  --pitch:#1f4b31; --pitch-2:#1b452d; --chalk:rgba(232,242,230,.7); --shirt:#e9efe7; --shirt-ink:#0d1912;
+  --accent:#f0c53c; --accent-ink:#1c1603; --good:#4cbc7c; --bad:#e85a4d; --gold-row:rgba(240,197,60,.13); --red-row:rgba(232,90,77,.12);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1912; --surface:#14241b; --surface-2:#1a2d22; --ink:#e6eee5; --muted:#91a596; --line:#26392d;
+  --pitch:#1f4b31; --pitch-2:#1b452d; --chalk:rgba(232,242,230,.7); --shirt:#e9efe7; --shirt-ink:#0d1912;
+  --accent:#f0c53c; --accent-ink:#1c1603; --good:#4cbc7c; --bad:#e85a4d; --gold-row:rgba(240,197,60,.13); --red-row:rgba(232,90,77,.12);
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto}
+
+/* masthead */
+.mast{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-block:20px 14px;border-bottom:3px solid var(--ink);margin-bottom:24px}
+.brand{display:flex;align-items:baseline;gap:14px}
+.logo{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,7vw,3.6rem);line-height:.85;letter-spacing:.01em;text-transform:uppercase}
+.logo span{color:var(--accent);-webkit-text-stroke:0}
+.issue{font-family:var(--data);text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;color:var(--muted);line-height:1.3}
+.issue b{color:var(--ink);font-weight:700}
+.mast-right{font-family:var(--data);font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right}
+.mast-right b{font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* generic */
+.eyebrow{font-family:var(--data);font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1;margin:0;text-wrap:balance;letter-spacing:.01em}
+.btn{appearance:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-family:var(--data);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:1rem;padding:10px 18px;border-radius:4px;cursor:pointer;transition:transform .08s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.gold{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:28px;align-items:start}
+@media (max-width:840px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,3vw,28px)}
+
+/* intro */
+.intro h1{font-size:clamp(2.4rem,6vw,4rem);margin-block:6px 14px}
+.intro p{max-width:60ch;margin:0 0 12px}
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px;max-width:62ch}
+.rules li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start}
+.rules .n{font-family:var(--display);font-weight:900;font-size:1.6rem;line-height:1;color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.small{font-size:.88rem;color:var(--muted)}
+
+/* question */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.clock{font-family:var(--display);font-weight:900;font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:right}
+.clock.low{color:var(--bad)}
+.bar{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden;margin:12px 0 22px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--accent);width:100%;transform-origin:left;transition:background .2s}
+.bar.low i{background:var(--bad)}
+.qtext{font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.02;margin-bottom:22px}
+.qtext em{font-style:normal;color:var(--accent)}
+:root:not([data-theme="dark"]) .qtext em{color:inherit;background:linear-gradient(transparent 62%,var(--gold-row) 62%)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .qtext em{color:var(--accent);background:none}}
+.field{position:relative}
+.answer-row{display:flex;gap:8px;flex-wrap:wrap}
+.answer-row input{flex:1 1 220px;min-width:0;padding:12px 14px;border:2px solid var(--ink);border-radius:4px;background:var(--surface);font-size:1.15rem}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--surface);border:1px solid var(--line);border-radius:4px;list-style:none;margin:0;padding:4px;z-index:5;box-shadow:0 10px 24px rgba(0,0,0,.18);max-height:280px;overflow:auto}
+.sugg li{padding:8px 10px;border-radius:3px;cursor:pointer}
+.sugg li[aria-selected="true"],.sugg li:hover{background:var(--surface-2)}
+.sugg mark{background:none;color:inherit;font-weight:700}
+.feedback{min-height:1.6em;margin-top:12px;font-weight:500}
+.feedback.bad{color:var(--bad)}
+.subrow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:.95rem}
+
+/* reveal */
+.reveal{display:grid;gap:16px}
+.verdict{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:2rem;line-height:1}
+.verdict.ok{color:var(--good)}.verdict.miss{color:var(--bad)}
+.pcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2)}
+.rating{font-family:var(--display);font-weight:900;font-size:2.6rem;line-height:.9;min-width:2.3ch;text-align:center;padding:8px 6px 6px;border-radius:4px;background:var(--ink);color:var(--bg);font-variant-numeric:tabular-nums}
+.rating.t90{background:var(--accent);color:var(--accent-ink)}
+.rating.trial{background:var(--surface);color:var(--muted);border:2px dashed var(--line)}
+.pcard .nm{font-family:var(--display);font-weight:800;font-size:1.6rem;text-transform:uppercase;line-height:1}
+.pcard .meta{font-family:var(--data);font-size:.95rem;color:var(--muted);letter-spacing:.03em}
+.alts{font-size:.95rem}
+.alts b{font-weight:600}
+
+/* pitch */
+.pitch-wrap{position:sticky;top:12px}
+@media (max-width:840px){.pitch-wrap{position:static;max-width:400px;margin:0 auto;width:100%}}
+.pitch{position:relative;aspect-ratio:68/100;width:100%;border-radius:6px;overflow:hidden;
+  background:repeating-linear-gradient(to bottom,var(--pitch) 0 10%,var(--pitch-2) 10% 20%)}
+.pitch svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.pos{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:27%;text-align:center;pointer-events:none}
+.shirt{width:clamp(30px,9.5vw,42px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:clamp(.95rem,3vw,1.25rem);
+  border:2px dashed var(--chalk);color:var(--chalk);background:rgba(0,0,0,.08)}
+.pos.filled .shirt{background:var(--shirt);color:var(--shirt-ink);border:2px solid var(--shirt)}
+.pos.star .shirt{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pos.miss .shirt{background:rgba(0,0,0,.25);border:2px solid var(--bad);color:var(--chalk)}
+.pos.now .shirt{border-style:solid;border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 4px rgba(224,174,23,.25)}
+@media (prefers-reduced-motion:no-preference){.pos.now .shirt{animation:pulse 1.4s ease-in-out infinite}}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(224,174,23,0)}}
+.pname{margin-top:3px;font-family:var(--data);font-weight:700;font-size:clamp(.66rem,2.4vw,.8rem);line-height:1.05;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);text-transform:uppercase;letter-spacing:.03em;max-width:100%;overflow-wrap:anywhere}
+.prate{font-family:var(--data);font-weight:700;font-size:.72rem;color:#10251a;background:#f4f8f1;border-radius:2px;padding:0 4px;margin-top:2px;font-variant-numeric:tabular-nums}
+.pitch-foot{display:flex;justify-content:space-between;font-family:var(--data);text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;color:var(--muted);margin-top:8px}
+.pitch-foot b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* results */
+.res-top{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.ovr{display:flex;gap:14px;align-items:center}
+.ovr .rating{font-size:3.4rem}
+.teamname{display:flex;flex-direction:column;gap:4px}
+.teamname input{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,4vw,2.2rem);border:0;border-bottom:2px dashed var(--line);background:transparent;padding:2px 0;width:100%;max-width:16ch;min-width:0}
+.sheet{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sheet td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.sheet .no{font-family:var(--display);font-weight:900;font-size:1.15rem;width:2.2em;color:var(--muted)}
+.sheet .slot{font-family:var(--data);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-size:.85rem;width:5.5em}
+.sheet .r{text-align:right;font-family:var(--data);font-weight:700;font-size:1.1rem}
+.sheet .trial{color:var(--muted);font-style:italic}
+.chip{display:inline-block;font-family:var(--data);font-weight:700;font-size:.78rem;letter-spacing:.05em;padding:1px 6px;border-radius:3px;text-transform:uppercase}
+.chip.W{background:var(--good);color:#fff}.chip.D{background:var(--line);color:var(--ink)}.chip.L{background:var(--bad);color:#fff}
+.share{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.share-text{width:100%;font-family:var(--data);font-size:1rem;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--surface-2);resize:none}
+
+/* season */
+.season{margin-top:32px}
+.season-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:3px solid var(--ink);padding-top:16px;margin-bottom:14px}
+.season-head h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.progress{font-family:var(--data);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.progress b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+.summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.verdict-box{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:10px}
+.verdict-box .k{font-family:var(--data);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--muted)}
+.verdict-box .v{font-family:var(--display);font-weight:900;font-size:2rem;line-height:1.05;text-transform:uppercase}
+.summary div{background:var(--surface);padding:12px 14px}
+.summary .k{font-family:var(--data);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--muted)}
+.summary .v{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.05;text-transform:uppercase}
+.summary .v{overflow-wrap:anywhere}
+@media (max-width:640px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.summary div:last-child{grid-column:1/-1}}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:8px 14px;font-family:var(--data);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.scroll{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem;min-width:560px}
+.tbl th{font-family:var(--data);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;color:var(--muted);text-align:right;padding:6px 8px;border-bottom:2px solid var(--ink);font-weight:600}
+.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+.tbl th.l,.tbl td.l{text-align:left}
+.tbl tr.you td{font-weight:700;background:var(--surface-2)}
+.tbl tr.you td.club{color:var(--ink)}
+.tbl td.pos-n{font-family:var(--data);font-weight:700;width:2.4em;border-left:4px solid transparent}
+.tbl tr.champ td.pos-n{border-left-color:var(--accent)}
+.tbl tr.euro td.pos-n{border-left-color:var(--good)}
+.tbl tr.drop td.pos-n{border-left-color:var(--bad)}
+.tbl .pts{font-weight:700}
+.form{display:inline-flex;gap:2px}
+.form .chip{padding:0 4px;font-size:.7rem;min-width:1.4em;text-align:center}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.fixtures{display:grid;gap:0}
+.fx{display:grid;grid-template-columns:4.2em 2em minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.fx .md{font-family:var(--data);text-transform:uppercase;font-size:.82rem;color:var(--muted);letter-spacing:.05em}
+.fx .ha{font-family:var(--data);font-weight:700;color:var(--muted)}
+.fx .sc{font-family:var(--display);font-weight:800;font-size:1.25rem;min-width:3.2em;text-align:center}
+.fx .gs{grid-column:3 / -1;font-size:.82rem;color:var(--muted);margin-top:-6px}
+.fx.cup .md{color:var(--accent)}
+:root:not([data-theme="dark"]) .fx.cup .md{color:#8a6a06}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fx.cup .md{color:var(--accent)}}
+.fx.pending{color:var(--muted)}
+.cup-rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.cup-round h3{font-size:1.3rem;margin-bottom:8px}
+.tie{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;margin-bottom:6px;background:var(--surface);font-size:.92rem;font-variant-numeric:tabular-nums}
+.tie .w{font-weight:700}
+.tie .lo{color:var(--muted)}
+.tie.you{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.tie .note{grid-column:1 / -1;font-size:.78rem;color:var(--muted)}
+.empty{color:var(--muted);padding:18px 0}
+.footer{margin-top:40px;font-size:.85rem;color:var(--muted);max-width:70ch}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">
+      <div class="logo">Daily <span>XI</span></div>
+      <div class="issue">Issue <b id="issueNo">1</b><br><span id="issueDate"></span></div>
+    </div>
+    <div class="mast-right">New XI in <b id="countdown">--:--:--</b><br><span id="modeLabel">Daily challenge</span></div>
+  </header>
+
+  <!-- INTRO -->
+  <section id="scr-intro" class="intro">
+    <div class="grid">
+      <div class="card">
+        <div class="eyebrow">Today's team sheet is blank</div>
+        <h1>Eleven questions. Eleven shirts. One season.</h1>
+        <p>Every answer is a real footballer, and they go straight into your starting XI. Pick a better player and your team gets stronger.</p>
+        <ul class="rules">
+          <li><span class="n">1</span><span>Each question fills one shirt in a 4-3-3, from the No. 1 goalkeeper to the No. 11 on the left wing.</span></li>
+          <li><span class="n">20</span><span>You get 20 seconds per question. Wrong guesses cost nothing but time.</span></li>
+          <li><span class="n">99</span><span>Every player has a rating. Miss a question and a 50-rated trialist pulls on the shirt instead.</span></li>
+          <li><span class="n">38</span><span>Your XI then plays a 38-match league season against 19 clubs, plus a knockout cup.</span></li>
+        </ul>
+        <div class="actions">
+          <button class="btn gold" id="btnStart">Start today's XI</button>
+          <button class="btn ghost" id="btnPractice">Practice round</button>
+        </div>
+        <p class="small" style="margin-top:14px">Everyone gets the same 11 questions each day. Practice rounds use random questions and don't count.</p>
+      </div>
+      <div class="pitch-wrap"><div class="pitch" id="pitchIntro"></div>
+        <div class="pitch-foot"><span>Formation <b>4-3-3</b></span><span>Rated <b>—</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="scr-quiz" hidden>
+    <div class="grid">
+      <div class="card" id="qcard">
+        <div id="qPlay">
+          <div class="qhead">
+            <div class="eyebrow" id="qEyebrow">Question 1 of 11</div>
+            <div class="clock" id="clock" aria-live="off">20</div>
+          </div>
+          <div class="bar" id="bar"><i id="barFill"></i></div>
+          <h2 class="qtext" id="qText"></h2>
+          <form id="answerForm" autocomplete="off">
+            <div class="field">
+              <div class="answer-row">
+                <input id="answerInput" type="text" placeholder="Type a player's name" aria-label="Player name" aria-autocomplete="list" aria-controls="sugg" spellcheck="false">
+                <button class="btn" type="submit">Sign him</button>
+              </div>
+              <ul class="sugg" id="sugg" role="listbox" hidden></ul>
+            </div>
+          </form>
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+          <div class="subrow">
+            <span class="small">Use the full name if a surname is shared.</span>
+            <button class="linkbtn" id="btnSkip" type="button">Pass and play a trialist</button>
+          </div>
+        </div>
+        <div id="qReveal" class="reveal" hidden></div>
+      </div>
+      <div class="pitch-wrap"><div class="pitch" id="pitchQuiz"></div>
+        <div class="pitch-foot"><span>Signed <b id="signedCount">0/11</b></span><span>Rated <b id="liveOvr">—</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS + SEASON -->
+  <section id="scr-result" hidden>
+    <div class="grid">
+      <div class="card">
+        <div class="res-top">
+          <div class="teamname">
+            <label class="eyebrow" for="teamName">Your club</label>
+            <input id="teamName" type="text" maxlength="22" value="Daily XI FC">
+          </div>
+          <div class="ovr"><div><div class="eyebrow">Team rating</div><div class="small" id="correctLine"></div></div><div class="rating" id="ovrBig">--</div></div>
+        </div>
+        <table class="sheet" id="sheet"></table>
+        <div class="share">
+          <button class="btn gold" id="btnKick">Kick off the season</button>
+          <button class="btn ghost" id="btnCopy">Copy result</button>
+          <button class="btn ghost" id="btnAgain" hidden>New practice round</button>
+          <span class="small" id="copyMsg" aria-live="polite"></span>
+          <textarea class="share-text" id="shareText" rows="4" readonly hidden aria-label="Result text to copy"></textarea>
+        </div>
+      </div>
+      <div class="pitch-wrap"><div class="pitch" id="pitchResult"></div>
+        <div class="pitch-foot"><span>Formation <b>4-3-3</b></span><span>Attack <b id="attV">—</b> · Mid <b id="midV">—</b> · Def <b id="defV">—</b></span></div>
+      </div>
+    </div>
+
+    <div class="season" id="season" hidden>
+      <div class="season-head">
+        <div><div class="eyebrow">League &amp; cup simulation</div><h2 id="seasonTitle">Season</h2></div>
+        <div class="progress" id="progress"></div>
+        <div class="ctrls">
+          <button class="btn" id="btnNext">Next matchday</button>
+          <button class="btn ghost" id="btnEnd">Sim to end</button>
+        </div>
+      </div>
+      <div class="verdict-box" id="verdictBox" hidden></div>
+      <div class="summary" id="summary"></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="table" id="tab-table">League table</button>
+        <button role="tab" aria-selected="false" data-tab="fixtures" id="tab-fixtures">Your fixtures</button>
+        <button role="tab" aria-selected="false" data-tab="cup" id="tab-cup">Cup</button>
+        <button role="tab" aria-selected="false" data-tab="squad" id="tab-squad">Squad stats</button>
+      </div>
+      <div id="panel"></div>
+    </div>
+  </section>
+
+  <p class="footer">Ratings reflect each player's peak, on a 1–99 scale. The player pool covers around 300 well-known names from past and present, so a correct answer we don't list will be marked as unknown. Clubs listed are senior spells at the 32 clubs the quiz asks about.</p>
+</div>
+
+<script id="logic">
+/* ---------- data ---------- */
+var CLUBS={RMA:"Real Madrid",BAR:"Barcelona",ATM:"Atlético Madrid",MUN:"Manchester United",MCI:"Manchester City",LIV:"Liverpool",CHE:"Chelsea",ARS:"Arsenal",TOT:"Tottenham Hotspur",BAY:"Bayern Munich",BVB:"Borussia Dortmund",JUV:"Juventus",MIL:"AC Milan",INT:"Inter Milan",ROM:"Roma",NAP:"Napoli",PSG:"Paris Saint-Germain",AJX:"Ajax",FCP:"Porto",BEN:"Benfica",SPO:"Sporting CP",CEL:"Celtic",EVE:"Everton",NEW:"Newcastle United",VAL:"Valencia",LAZ:"Lazio",SEV:"Sevilla",LEV:"Bayer Leverkusen",AVL:"Aston Villa",MON:"Monaco",LYO:"Lyon",MAR:"Marseille"};
+var NATS={ENG:"England",ESP:"Spain",GER:"Germany",FRA:"France",ITA:"Italy",BRA:"Brazil",ARG:"Argentina",POR:"Portugal",NED:"the Netherlands",BEL:"Belgium",URU:"Uruguay",CRO:"Croatia",IRL:"Ireland",SCO:"Scotland",WAL:"Wales",NOR:"Norway",SWE:"Sweden",DEN:"Denmark",CZE:"Czechia",SRB:"Serbia",SEN:"Senegal",CMR:"Cameroon",CIV:"Ivory Coast",COL:"Colombia",CHI:"Chile",SVN:"Slovenia",URS:"the Soviet Union",HUN:"Hungary",POL:"Poland",UKR:"Ukraine",BUL:"Bulgaria",LBR:"Liberia",EGY:"Egypt",KOR:"South Korea",GEO:"Georgia",MAR:"Morocco",CAN:"Canada",ALG:"Algeria",NIR:"Northern Ireland",CRC:"Costa Rica",ROU:"Romania",MEX:"Mexico",NGA:"Nigeria",ECU:"Ecuador",SUI:"Switzerland",TRI:"Trinidad and Tobago"};
+var TAGS={U:"has won the Champions League or European Cup",W:"has won the World Cup",B:"has won the Ballon d'Or",P:"has won the Premier League"};
+var POSN={GK:"goalkeeper",CB:"centre-back",FB:"full-back",CM:"midfielder",W:"winger",ST:"striker"};
+/* Name|Pos|Nat|Clubs|Rating|Tags|Aliases */
+var RAW=`Gianluigi Buffon|GK|ITA|JUV PSG|93|W|Buffon
+Manuel Neuer|GK|GER|BAY|92|UW
+Iker Casillas|GK|ESP|RMA FCP|91|UW
+Peter Schmeichel|GK|DEN|MUN SPO AVL MCI|90|UP
+Edwin van der Sar|GK|NED|AJX JUV MUN|89|UP
+Petr Čech|GK|CZE|CHE ARS|89|UP
+Thibaut Courtois|GK|BEL|CHE ATM RMA|90|UP
+Alisson Becker|GK|BRA|ROM LIV|90|UP|Alisson
+Ederson Moraes|GK|BRA|BEN MCI|86|UP|Ederson
+Jan Oblak|GK|SVN|BEN ATM|89||
+Gianluigi Donnarumma|GK|ITA|MIL PSG MCI|88|U|Gigio
+Oliver Kahn|GK|GER|BAY|90|U
+Dino Zoff|GK|ITA|NAP JUV|90|W
+Lev Yashin|GK|URS||92|B
+Marc-André ter Stegen|GK|GER|BAR|88|U|ter Stegen
+David de Gea|GK|ESP|ATM MUN|87|P|De Gea
+Hugo Lloris|GK|FRA|LYO TOT|86|W
+Víctor Valdés|GK|ESP|BAR MUN|85|U
+Gordon Banks|GK|ENG||89|W
+Peter Shilton|GK|ENG||88|U
+Emiliano Martínez|GK|ARG|ARS AVL|86|W|Emi Martinez,Dibu Martinez
+Keylor Navas|GK|CRC|RMA PSG|86|U
+Mike Maignan|GK|FRA|MIL|86||
+Pepe Reina|GK|ESP|BAR LIV NAP BAY MIL LAZ AVL|83|W
+Jens Lehmann|GK|GER|MIL BVB ARS|85|P
+David Seaman|GK|ENG|ARS MCI|86|P
+Joe Hart|GK|ENG|MCI TOT CEL|83|P
+Samir Handanović|GK|SVN|INT|85||
+Júlio César|GK|BRA|INT BEN|86|U
+Dida|GK|BRA|MIL|85|U
+Claudio Bravo|GK|CHI|BAR MCI|82||
+André Onana|GK|CMR|AJX INT MUN|82||
+Yann Sommer|GK|SUI|BAY INT|84||
+Kasper Schmeichel|GK|DEN|MCI CEL|83|P
+Édouard Mendy|GK|SEN|CHE|83|U
+David Raya|GK|ESP|ARS|85||
+Fabien Barthez|GK|FRA|MAR MON MUN|86|UWP
+Vítor Baía|GK|POR|FCP BAR|85|U
+Shay Given|GK|IRL|NEW MCI AVL|84||
+Franz Beckenbauer|CB|GER|BAY|95|UWB|Kaiser
+Paolo Maldini|CB|ITA|MIL|94|U
+Franco Baresi|CB|ITA|MIL|93|UW
+Fabio Cannavaro|CB|ITA|NAP INT JUV RMA|91|WB
+Sergio Ramos|CB|ESP|SEV RMA PSG|91|UW
+Virgil van Dijk|CB|NED|CEL LIV|91|UP|VVD
+Carles Puyol|CB|ESP|BAR|89|UW
+Alessandro Nesta|CB|ITA|LAZ MIL|91|UW
+Rio Ferdinand|CB|ENG|MUN|89|UP
+John Terry|CB|ENG|CHE AVL|89|UP
+Nemanja Vidić|CB|SRB|MUN INT|88|UP
+Gerard Piqué|CB|ESP|MUN BAR|88|UW
+Thiago Silva|CB|BRA|MIL PSG CHE|89|U
+Pepe|CB|POR|FCP RMA|87|U
+Giorgio Chiellini|CB|ITA|JUV|88||
+Leonardo Bonucci|CB|ITA|JUV MIL|87||
+Marcel Desailly|CB|FRA|MAR MIL CHE|89|UW
+Lilian Thuram|CB|FRA|MON JUV BAR|89|W
+Laurent Blanc|CB|FRA|NAP BAR MAR INT MUN|86|WP
+Mats Hummels|CB|GER|BAY BVB|88|W
+Jérôme Boateng|CB|GER|MCI BAY LYO|86|UW
+Raphaël Varane|CB|FRA|RMA MUN|87|UW
+Rúben Dias|CB|POR|BEN MCI|88|UP
+Kalidou Koulibaly|CB|SEN|NAP CHE|86||
+Diego Godín|CB|URU|ATM INT|87||
+Vincent Kompany|CB|BEL|MCI|87|P
+Sol Campbell|CB|ENG|TOT ARS NEW|86|P
+Tony Adams|CB|ENG|ARS|86|P
+Jaap Stam|CB|NED|MUN LAZ MIL AJX|87|UP
+Ronald Koeman|CB|NED|AJX BAR|88|U
+Daniel Passarella|CB|ARG|INT|87|W
+Bobby Moore|CB|ENG||91|W
+Gaetano Scirea|CB|ITA|JUV|89|UW
+Ricardo Carvalho|CB|POR|FCP CHE RMA MON|86|UP
+Fernando Hierro|CB|ESP|RMA|87|U
+Lúcio|CB|BRA|LEV BAY INT JUV|86|UW
+Marquinhos|CB|BRA|ROM PSG|87|U
+William Saliba|CB|FRA|ARS MAR|87||
+Antonio Rüdiger|CB|GER|ROM CHE RMA|86|U
+Matthijs de Ligt|CB|NED|AJX JUV BAY MUN|84||
+Joško Gvardiol|CB|CRO|MCI|85|P
+Alessandro Bastoni|CB|ITA|INT|86||
+Ledley King|CB|ENG|TOT|83||
+Jamie Carragher|CB|ENG|LIV|85|U
+John Stones|CB|ENG|EVE MCI|85|UP
+Laurent Koscielny|CB|FRA|ARS|83||
+Walter Samuel|CB|ARG|ROM RMA INT|85|U
+Marco Materazzi|CB|ITA|EVE INT|83|UW
+Cristian Romero|CB|ARG|TOT|85|W|Cuti Romero
+Lisandro Martínez|CB|ARG|AJX MUN|84|W
+Nicolás Otamendi|CB|ARG|VAL FCP MCI BEN|84|WP
+Aymeric Laporte|CB|ESP|MCI|85|P
+Matthias Sammer|CB|GER|INT BVB|88|UB
+Paul McGrath|CB|IRL|MUN AVL|86||
+Cafu|FB|BRA|ROM MIL|91|UW
+Roberto Carlos|FB|BRA|INT RMA|91|UW
+Philipp Lahm|FB|GER|BAY|90|UW
+Dani Alves|FB|BRA|SEV BAR JUV PSG|89|U
+Marcelo|FB|BRA|RMA|88|U
+Ashley Cole|FB|ENG|ARS CHE ROM|88|UP
+Gary Neville|FB|ENG|MUN|85|UP
+Denis Irwin|FB|IRL|MUN|85|UP
+Javier Zanetti|FB|ARG|INT|89|U
+Giacinto Facchetti|FB|ITA|INT|89|U
+Patrice Evra|FB|FRA|MON MUN JUV MAR|86|UP
+Trent Alexander-Arnold|FB|ENG|LIV RMA|87|UP|Trent,TAA
+Andrew Robertson|FB|SCO|LIV|86|UP|Andy Robertson
+João Cancelo|FB|POR|BEN VAL INT JUV MCI BAY BAR|86|P
+Achraf Hakimi|FB|MAR|RMA BVB INT PSG|87|U
+Kyle Walker|FB|ENG|TOT MCI MIL|85|UP
+Alphonso Davies|FB|CAN|BAY|85|U
+Jordi Alba|FB|ESP|VAL BAR|86|U
+Dani Carvajal|FB|ESP|LEV RMA|86|U
+Gianluca Zambrotta|FB|ITA|JUV BAR MIL|86|W
+Theo Hernández|FB|FRA|RMA MIL|85|U
+Leighton Baines|FB|ENG|EVE|82||
+César Azpilicueta|FB|ESP|MAR CHE ATM|85|UP|Azpi
+Branislav Ivanović|FB|SRB|CHE|84|UP
+Bixente Lizarazu|FB|FRA|BAY MAR|86|UW
+Paul Breitner|FB|GER|BAY RMA|88|UW
+Andreas Brehme|FB|GER|BAY INT|86|W
+Reece James|FB|ENG|CHE|83|U
+Nuno Mendes|FB|POR|SPO PSG|85|U
+Kieran Trippier|FB|ENG|TOT ATM NEW|82||
+Benjamin Pavard|FB|FRA|BAY INT MAR|83|UW
+Pablo Zabaleta|FB|ARG|MCI|83|P
+Maicon|FB|BRA|INT MCI ROM|86|U
+Zinedine Zidane|CM|FRA|JUV RMA|96|UWB|Zizou
+Andrés Iniesta|CM|ESP|BAR|93|UW
+Xavi Hernández|CM|ESP|BAR|93|UW|Xavi
+Luka Modrić|CM|CRO|TOT RMA MIL|92|UB
+Andrea Pirlo|CM|ITA|INT MIL JUV|91|UW
+Steven Gerrard|CM|ENG|LIV|90|U
+Frank Lampard|CM|ENG|CHE MCI|89|UP
+Paul Scholes|CM|ENG|MUN|88|UP
+Roy Keane|CM|IRL|MUN CEL|88|UP
+Patrick Vieira|CM|FRA|MIL ARS JUV INT MCI|89|WP
+Claude Makélélé|CM|FRA|MAR RMA CHE PSG|87|UP
+Michael Ballack|CM|GER|LEV BAY CHE|88|P
+Kevin De Bruyne|CM|BEL|CHE MCI NAP|91|UP|KDB
+Toni Kroos|CM|GER|BAY LEV RMA|90|UW
+Sergio Busquets|CM|ESP|BAR|88|UW
+Xabi Alonso|CM|ESP|LIV RMA BAY|88|UW
+Lothar Matthäus|CM|GER|BAY INT|92|WB
+Michel Platini|CM|FRA|JUV|94|UB
+Diego Maradona|CM|ARG|BAR NAP SEV|97|W|Maradona
+Kaká|CM|BRA|MIL RMA|90|UWB
+Clarence Seedorf|CM|NED|AJX RMA INT MIL|88|U
+Edgar Davids|CM|NED|AJX MIL JUV BAR INT TOT|87|U
+Frank Rijkaard|CM|NED|AJX MIL|90|U
+Ruud Gullit|CM|NED|MIL CHE|91|UB
+Zico|CM|BRA||92||
+Bastian Schweinsteiger|CM|GER|BAY MUN|88|UW
+Mesut Özil|CM|GER|RMA ARS|87|W
+Cesc Fàbregas|CM|ESP|ARS BAR CHE MON|87|WP|Cesc
+David Silva|CM|ESP|VAL MCI|88|WP
+Yaya Touré|CM|CIV|MON BAR MCI|88|UP
+N'Golo Kanté|CM|FRA|CHE|88|UWP|Kante,Ngolo Kante
+Paul Pogba|CM|FRA|MUN JUV MON|86|W
+Rodri|CM|ESP|ATM MCI|90|UPB|Rodrigo Hernandez
+Casemiro|CM|BRA|RMA FCP MUN|86|U
+İlkay Gündoğan|CM|GER|BVB MCI BAR|87|UP|Gundogan
+Jude Bellingham|CM|ENG|BVB RMA|89|U
+Pedri|CM|ESP|BAR|87||
+Frenkie de Jong|CM|NED|AJX BAR|86||
+Bruno Fernandes|CM|POR|SPO MUN|87||
+Martin Ødegaard|CM|NOR|RMA ARS|87||
+Declan Rice|CM|ENG|ARS|87||
+Federico Valverde|CM|URU|RMA|87|U|Fede Valverde
+Joshua Kimmich|CM|GER|BAY|88|U
+Thomas Müller|CM|GER|BAY|88|UW
+Michael Carrick|CM|ENG|TOT MUN|85|UP
+Juan Román Riquelme|CM|ARG|BAR|88||Riquelme
+Javier Mascherano|CM|ARG|LIV BAR|86|U
+Gennaro Gattuso|CM|ITA|MIL|86|UW
+Daniele De Rossi|CM|ITA|ROM|86|W
+Marco Verratti|CM|ITA|PSG|86||
+Jorginho|CM|ITA|NAP CHE ARS|85|U
+Enzo Fernández|CM|ARG|BEN CHE|85|W
+Alexis Mac Allister|CM|ARG|LIV|86|WP
+Rodrigo De Paul|CM|ARG|VAL ATM|84|W
+Arturo Vidal|CM|CHI|LEV JUV BAY BAR INT|86||
+Ivan Rakitić|CM|CRO|SEV BAR|86|U
+Didier Deschamps|CM|FRA|MAR JUV CHE VAL|86|UW
+Emmanuel Petit|CM|FRA|MON ARS BAR CHE|84|WP
+Bryan Robson|CM|ENG|MUN|87|P
+Sami Khedira|CM|GER|RMA JUV|85|UW
+Wesley Sneijder|CM|NED|AJX RMA INT|88|U
+Pavel Nedvěd|CM|CZE|LAZ JUV|90|B
+Juan Sebastián Verón|CM|ARG|LAZ INT MUN CHE|86|P|Veron
+Fernando Redondo|CM|ARG|RMA MIL|88|U
+Gheorghe Hagi|CM|ROU|RMA BAR|88||
+Michael Laudrup|CM|DEN|LAZ JUV BAR RMA AJX|90|U
+Florian Wirtz|CM|GER|LEV LIV|88||
+Jamal Musiala|CM|GER|BAY|88||
+Vitinha|CM|POR|FCP PSG|87|U
+Aurélien Tchouaméni|CM|FRA|MON RMA|85|U
+James Rodríguez|CM|COL|FCP MON RMA BAY EVE|85|U|James
+Granit Xhaka|CM|SUI|ARS LEV|84||
+Moisés Caicedo|CM|ECU|CHE|85||
+Liam Brady|CM|IRL|ARS JUV INT|86||
+Lionel Messi|W|ARG|BAR PSG|98|UWB|Messi,Leo Messi
+Cristiano Ronaldo|W|POR|SPO MUN RMA JUV|97|UBP|CR7,Cristiano
+Ronaldinho|W|BRA|PSG BAR MIL|93|UWB
+Rivaldo|W|BRA|BAR MIL|90|UWB
+Luís Figo|W|POR|SPO BAR RMA INT|91|UB
+George Best|W|NIR|MUN|92|UB
+Ryan Giggs|W|WAL|MUN|89|UP
+Arjen Robben|W|NED|CHE RMA BAY|90|UP
+Franck Ribéry|W|FRA|MAR BAY|89|U
+Mohamed Salah|W|EGY|CHE ROM LIV|91|UP|Mo Salah
+Neymar|W|BRA|BAR PSG|91|U
+Eden Hazard|W|BEL|CHE RMA|90|UP
+Vinícius Júnior|W|BRA|RMA|90|U|Vinicius,Vini Jr,Vini
+Raheem Sterling|W|ENG|LIV MCI CHE ARS|85|P
+Sadio Mané|W|SEN|LIV BAY|88|UP
+Ángel Di María|W|ARG|BEN RMA MUN PSG JUV|88|UW|Di Maria
+Bukayo Saka|W|ENG|ARS|88||
+Garrincha|W|BRA||93|W
+Stanley Matthews|W|ENG||90|B
+David Beckham|W|ENG|MUN RMA MIL PSG|88|UP
+Robert Pirès|W|FRA|MAR ARS|87|WP
+Marc Overmars|W|NED|AJX ARS BAR|86|UP
+Gareth Bale|W|WAL|TOT RMA|89|U
+Riyad Mahrez|W|ALG|MCI|85|UP
+Leroy Sané|W|GER|MCI BAY|85|P
+Kingsley Coman|W|FRA|PSG JUV BAY|84|U
+Phil Foden|W|ENG|MCI|87|UP
+Bernardo Silva|W|POR|BEN MON MCI|87|UP
+Son Heung-min|W|KOR|LEV TOT|88||Son,Heung-min Son
+Khvicha Kvaratskhelia|W|GEO|NAP PSG|87|U|Kvara
+Ousmane Dembélé|W|FRA|BVB BAR PSG|90|UWB
+Lamine Yamal|W|ESP|BAR|90||
+Nani|W|POR|SPO MUN VAL|83|UP
+Raphinha|W|BRA|BAR|87||
+Rafael Leão|W|POR|SPO MIL|85||
+Cole Palmer|W|ENG|MCI CHE|87|P
+Steve McManaman|W|ENG|LIV RMA MCI|84|U|Macca
+John Barnes|W|ENG|LIV NEW|86||
+Alexis Sánchez|W|CHI|BAR ARS MUN INT MAR|86||
+Damien Duff|W|IRL|CHE NEW|83|P
+Pelé|ST|BRA||98|W
+Johan Cruyff|ST|NED|AJX BAR|96|UB
+Alfredo Di Stéfano|ST|ARG|RMA|95|UB
+Ferenc Puskás|ST|HUN|RMA|94|U
+Ronaldo Nazário|ST|BRA|BAR INT RMA MIL|95|WB|Ronaldo,R9,Ronaldo Nazario
+Marco van Basten|ST|NED|AJX MIL|94|UB
+Gerd Müller|ST|GER|BAY|94|UWB
+Eusébio|ST|POR|BEN|93|UB
+Thierry Henry|ST|FRA|MON JUV ARS BAR|92|UWP
+Romário|ST|BRA|BAR VAL|91|W
+Zlatan Ibrahimović|ST|SWE|AJX JUV INT BAR MIL PSG MUN|90||Zlatan,Ibrahimovic
+Robert Lewandowski|ST|POL|BVB BAY BAR|91|U|Lewandowski
+Karim Benzema|ST|FRA|LYO RMA|90|UB
+Luis Suárez|ST|URU|AJX LIV BAR ATM|90|U
+Sergio Agüero|ST|ARG|ATM MCI BAR|89|P|Kun Aguero
+Alan Shearer|ST|ENG|NEW|89|P
+Wayne Rooney|ST|ENG|EVE MUN|89|UP
+Didier Drogba|ST|CIV|MAR CHE|88|UP
+Andriy Shevchenko|ST|UKR|MIL CHE|90|UB|Sheva
+Raúl González|ST|ESP|RMA|89|U|Raul
+Fernando Torres|ST|ESP|ATM LIV CHE MIL|87|UW
+David Villa|ST|ESP|VAL BAR ATM|87|UW
+Gabriel Batistuta|ST|ARG|ROM INT|88||Batigol
+Alessandro Del Piero|ST|ITA|JUV|90|UW
+Roberto Baggio|ST|ITA|JUV MIL INT|91|B
+Francesco Totti|ST|ITA|ROM|90|W
+Paolo Rossi|ST|ITA|JUV MIL|88|UWB
+Hristo Stoichkov|ST|BUL|BAR|89|UB
+George Weah|ST|LBR|MON PSG MIL CHE MCI MAR|89|B
+Erling Haaland|ST|NOR|BVB MCI|91|UP
+Harry Kane|ST|ENG|TOT BAY|90||
+Kylian Mbappé|ST|FRA|MON PSG RMA|92|W
+Samuel Eto'o|ST|CMR|RMA BAR INT CHE EVE|89|U|Etoo
+Ruud van Nistelrooy|ST|NED|MUN RMA|88|P|RVN
+Dennis Bergkamp|ST|NED|AJX INT ARS|89|P
+Eric Cantona|ST|FRA|MAR MUN|88|P
+Ian Rush|ST|WAL|LIV JUV|87|U
+Kenny Dalglish|ST|SCO|CEL LIV|90|U
+Kevin Keegan|ST|ENG|LIV NEW|88|UB
+Gary Lineker|ST|ENG|EVE BAR TOT|87||
+Michael Owen|ST|ENG|LIV RMA NEW MUN|87|BP
+Robin van Persie|ST|NED|ARS MUN|87|P|RVP
+Edinson Cavani|ST|URU|NAP PSG MUN VAL|87||
+Antoine Griezmann|ST|FRA|ATM BAR|88|W
+Lautaro Martínez|ST|ARG|INT|87|W|Lautaro
+Julián Álvarez|ST|ARG|MCI ATM|87|UWP
+Romelu Lukaku|ST|BEL|CHE EVE MUN INT ROM NAP|85||
+Hernán Crespo|ST|ARG|LAZ INT CHE MIL|86|P
+Filippo Inzaghi|ST|ITA|JUV MIL|86|UW|Pippo Inzaghi
+Christian Vieri|ST|ITA|JUV ATM LAZ INT MIL MON|87||Bobo Vieri
+Jürgen Klinsmann|ST|GER|INT MON TOT BAY|88|W
+Rudi Völler|ST|GER|ROM MAR LEV|86|UW
+Miroslav Klose|ST|GER|BAY LAZ|87|W
+Diego Forlán|ST|URU|MUN ATM INT|86|P
+Radamel Falcao|ST|COL|FCP ATM MON MUN CHE|87||
+Victor Osimhen|ST|NGA|NAP|86||
+Hugo Sánchez|ST|MEX|ATM RMA|88||
+Emilio Butragueño|ST|ESP|RMA|86||
+Mario Kempes|ST|ARG|VAL|88|W
+Jean-Pierre Papin|ST|FRA|MAR MIL BAY|88|UB|JPP
+Teddy Sheringham|ST|ENG|TOT MUN|85|UP
+Andy Cole|ST|ENG|ARS NEW MUN MCI|86|UP
+Dwight Yorke|ST|TRI|AVL MUN|85|UP
+Robbie Fowler|ST|ENG|LIV MCI|85||
+Alexander Isak|ST|SWE|BVB NEW LIV|86||
+Viktor Gyökeres|ST|SWE|SPO ARS|85||
+Ole Gunnar Solskjær|ST|NOR|MUN|83|UP|Solskjaer
+Henrik Larsson|ST|SWE|CEL BAR MUN|87|U
+Jamie Vardy|ST|ENG||83|P
+Patrick Kluivert|ST|NED|AJX MIL BAR NEW|86|U
+Ian Wright|ST|ENG|ARS CEL|85|P
+Diego Costa|ST|ESP|ATM CHE|85|P
+Gonzalo Higuaín|ST|ARG|RMA NAP JUV MIL CHE|86||
+Ciro Immobile|ST|ITA|JUV BVB SEV LAZ|85||
+Paulo Dybala|ST|ARG|JUV ROM|86|W
+Carlos Tevez|ST|ARG|MUN MCI JUV|87|UP
+Robbie Keane|ST|IRL|INT LIV TOT CEL AVL|84||`;
+
+/* 4-3-3, classic shirt numbers. x/y in % on a vertical pitch (attacking upwards) */
+var SLOTS=[
+ {num:1,pos:"GK",label:"GK",x:50,y:89},
+ {num:2,pos:"FB",label:"RB",x:84,y:70},
+ {num:5,pos:"CB",label:"CB",x:62,y:75},
+ {num:4,pos:"CB",label:"CB",x:38,y:75},
+ {num:3,pos:"FB",label:"LB",x:16,y:70},
+ {num:6,pos:"CM",label:"CM",x:50,y:56},
+ {num:8,pos:"CM",label:"CM",x:76,y:46},
+ {num:10,pos:"CM",label:"AM",x:24,y:46},
+ {num:7,pos:"W",label:"RW",x:82,y:21},
+ {num:9,pos:"ST",label:"ST",x:50,y:13},
+ {num:11,pos:"W",label:"LW",x:18,y:21}
+];
+var TRIALIST=50;
+
+var AI_CLUBS=[["Ashford Rovers",87],["Kingsmere City",86],["Port Calder",85],["Redbrook United",84],["Valemont",83],["Harrow Vale",82],["St Brannock",81],["Coldwater Athletic",80],["Eastfield Town",79],["Marlow Bay",78],["Thornbury Forest",77],["Glenhaven",76],["Westcliff Albion",75],["Oakridge County",74],["Brindle Park",73],["Fernlea Rangers",72],["Saltmarsh Wanderers",71],["Hollins Cross",70],["Dunmore Harps",69]];
+var CUP_ROUNDS=[{after:4,name:"Preliminary round"},{after:10,name:"Round of 16"},{after:18,name:"Quarter-finals"},{after:27,name:"Semi-finals"},{after:36,name:"Final"}];
+
+/* ---------- helpers ---------- */
+function norm(s){return s.toLowerCase().replace(/ø/g,"o").replace(/æ/g,"ae").replace(/ß/g,"ss").replace(/ı/g,"i").replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();}
+function squash(s){return norm(s).replace(/ /g,"");}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function poisson(l,rng){var L=Math.exp(-l),k=0,p=1;do{k++;p*=rng();}while(p>L);return k-1;}
+function pickW(items,ws,rng){var tot=0,i;for(i=0;i<ws.length;i++)tot+=ws[i];var x=rng()*tot;for(i=0;i<items.length;i++){x-=ws[i];if(x<=0)return items[i];}return items[items.length-1];}
+function shuffle(arr,rng){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function mean(a){var s=0;for(var i=0;i<a.length;i++)s+=a[i];return a.length?s/a.length:0;}
+
+var PLAYERS=RAW.trim().split("\n").map(function(line,i){
+  var f=line.split("|");
+  var n=f[0],toks=norm(n).split(" ");
+  var forms=[];for(var k=1;k<toks.length;k++)forms.push(toks.slice(k).join(""));
+  return {id:i,n:n,pos:f[1],nat:f[2],clubs:f[3]?f[3].split(" ").filter(Boolean):[],r:+f[4],tags:f[5]||"",
+    full:squash(n),aliases:(f[6]?f[6].split(","):[]).map(squash),suffixes:forms,tokens:toks};
+});
+
+/* resolve typed text -> {player} | {ambiguous:[...]} | {none:true} */
+function resolveName(text){
+  var q=squash(text);if(!q)return {none:true};
+  var t1=PLAYERS.filter(function(p){return p.full===q||p.aliases.indexOf(q)>=0;});
+  if(t1.length===1)return {player:t1[0]};
+  if(t1.length>1)return {ambiguous:t1};
+  var t2=PLAYERS.filter(function(p){return p.suffixes.indexOf(q)>=0;});
+  if(t2.length===1)return {player:t2[0]};
+  if(t2.length>1)return {ambiguous:t2};
+  return {none:true};
+}
+function suggest(text,limit){
+  var q=norm(text);if(q.length<2)return [];
+  var qs=q.replace(/ /g,"");
+  var scored=[];
+  PLAYERS.forEach(function(p){
+    var name=norm(p.n),s=-1;
+    if(name.indexOf(q)===0)s=3;
+    else if(p.tokens.some(function(t){return t.indexOf(q)===0;}))s=2;
+    else if(p.full.indexOf(qs)>=0)s=1;
+    else if(p.aliases.some(function(a){return a.indexOf(qs)===0;}))s=1;
+    if(s>0)scored.push([s,p]);
+  });
+  scored.sort(function(a,b){return b[0]-a[0]||a[1].n.localeCompare(b[1].n);});
+  return scored.slice(0,limit||7).map(function(x){return x[1];});
+}
+
+function allCriteria(){
+  var list=[],c;
+  for(c in CLUBS)(function(c){list.push({key:"c:"+c,type:"club",html:"who has played for <em>"+CLUBS[c]+"</em>",plain:"played for "+CLUBS[c],test:function(p){return p.clubs.indexOf(c)>=0;}});})(c);
+  for(c in NATS)(function(c){list.push({key:"n:"+c,type:"nat",html:"from <em>"+NATS[c]+"</em>",plain:"from "+NATS[c],test:function(p){return p.nat===c;}});})(c);
+  for(c in TAGS)(function(c){list.push({key:"t:"+c,type:"tag",html:TAGS[c].replace(/won (the )?(.*)$/,function(m,a,b){return "won "+(a||"")+"<em>"+b+"</em>";}),plain:TAGS[c],test:function(p){return p.tags.indexOf(c)>=0;}});})(c);
+  return list;
+}
+function genQuestions(seed){
+  var rng=mulberry32(seed),used={},all=allCriteria(),W={club:5,nat:3,tag:2};
+  return SLOTS.map(function(slot){
+    var pool=PLAYERS.filter(function(p){return p.pos===slot.pos;});
+    var cands=[];
+    for(var min=4;min>=1&&!cands.length;min--){
+      cands=all.filter(function(c){return !used[c.key];}).map(function(c){return {c:c,valid:pool.filter(c.test)};}).filter(function(x){return x.valid.length>=min;});
+    }
+    var types=[];cands.forEach(function(x){if(types.indexOf(x.c.type)<0)types.push(x.c.type);});
+    var t=pickW(types,types.map(function(t){return W[t];}),rng);
+    var inType=cands.filter(function(x){return x.c.type===t;});
+    var pick=inType[Math.floor(rng()*inType.length)];
+    used[pick.c.key]=1;
+    return {slot:slot,crit:pick.c,valid:pick.valid.slice().sort(function(a,b){return b.r-a.r;})};
+  });
+}
+function checkAnswer(q,player,usedIds){
+  if(usedIds.indexOf(player.id)>=0)return {ok:false,msg:player.n+" is already in your XI."};
+  if(player.pos!==q.slot.pos)return {ok:false,msg:player.n+" is a "+POSN[player.pos]+". This shirt needs a "+POSN[q.slot.pos]+"."};
+  if(!q.crit.test(player))return {ok:false,msg:player.n+" is a "+POSN[player.pos]+", but not one who "+(q.crit.type==="nat"?"comes "+q.crit.plain:q.crit.plain)+"."};
+  return {ok:true};
+}
+
+/* ---------- simulation ---------- */
+function strength(xi){
+  function by(p){return xi.filter(function(x){return x.pos===p;}).map(function(x){return x.r;});}
+  var gk=by("GK"),cb=by("CB"),fb=by("FB"),cm=by("CM"),w=by("W"),st=by("ST");
+  return {att:0.7*mean(w.concat(st))+0.3*mean(cm),mid:mean(cm),def:mean([gk[0],gk[0]].concat(cb,fb)),ovr:mean(xi.map(function(x){return x.r;}))};
+}
+function lambdas(H,A,neutral){
+  var ha=neutral?0:0.12;
+  return [Math.max(0.15,1.3*Math.exp((H.att-A.def)/28+(H.mid-A.mid)/50+ha)),Math.max(0.15,1.1*Math.exp((A.att-H.def)/28+(A.mid-H.mid)/50-ha/2))];
+}
+var SCORE_W={GK:0,CB:0.5,FB:0.6,CM:2.2,W:3.6,ST:5.5},ASSIST_W={GK:0.05,CB:0.3,FB:1.4,CM:2.6,W:2.8,ST:1.4};
+function allocGoals(n,xi,rng){
+  var out=[];
+  for(var g=0;g<n;g++){
+    var sw=xi.map(function(x,i){return SCORE_W[x.pos]*(i===7?1.4:1)*Math.pow(x.r/80,2);});
+    var s=pickW(xi.map(function(x,i){return i;}),sw,rng),a=null;
+    if(rng()<0.75){var aw=xi.map(function(x,i){return i===s?0:ASSIST_W[x.pos]*Math.pow(x.r/80,2);});a=pickW(xi.map(function(x,i){return i;}),aw,rng);}
+    out.push({s:s,a:a});
+  }
+  return out;
+}
+function shootout(H,A,rng){
+  var ph=0.76+(H.ovr-A.ovr)/400,pa=0.76+(A.ovr-H.ovr)/400,h=0,a=0,k;
+  for(k=0;k<5;k++){if(rng()<ph)h++;if(rng()<pa)a++;}
+  while(h===a){var x=rng()<ph,y=rng()<pa;if(x)h++;if(y)a++;}
+  return [h,a];
+}
+function playMatch(teams,xi,h,a,rng,neutral,knockout){
+  var H=teams[h],A=teams[a],l=lambdas(H,A,neutral);
+  var m={h:h,a:a,hg:poisson(l[0],rng),ag:poisson(l[1],rng)};
+  if(knockout){
+    if(m.hg===m.ag){m.et=true;m.hg+=poisson(l[0]/3,rng);m.ag+=poisson(l[1]/3,rng);}
+    if(m.hg===m.ag){m.pens=shootout(H,A,rng);m.winner=m.pens[0]>m.pens[1]?h:a;}
+    else m.winner=m.hg>m.ag?h:a;
+  }
+  if(h===0)m.ug=allocGoals(m.hg,xi,rng);else if(a===0)m.ug=allocGoals(m.ag,xi,rng);
+  return m;
+}
+function buildSeason(xi,teamName,seed){
+  var rng=mulberry32((seed^0x9e3779b9)>>>0);
+  var us=strength(xi);
+  var teams=[{name:teamName,att:us.att,mid:us.mid,def:us.def,ovr:us.ovr,user:true}];
+  AI_CLUBS.forEach(function(c){var r=c[1];teams.push({name:c[0],att:r+(rng()*6-3),mid:r+(rng()*6-3),def:r+(rng()*6-3),ovr:r,user:false});});
+  var arr=shuffle(teams.map(function(t,i){return i;}),rng),rounds=[],r,i;
+  for(r=0;r<19;r++){
+    var ms=[];
+    for(i=0;i<10;i++){var h=arr[i],a=arr[19-i];if((r+i)%2===1){var t=h;h=a;a=t;}ms.push([h,a]);}
+    rounds.push(ms);
+    arr=[arr[0],arr[19]].concat(arr.slice(1,19));
+  }
+  var all=rounds.concat(rounds.map(function(ms){return ms.map(function(p){return [p[1],p[0]];});}));
+  var events=[],alive=null;
+  all.forEach(function(ms,k){
+    events.push({type:"league",md:k+1,matches:ms.map(function(p){return playMatch(teams,xi,p[0],p[1],rng,false,false);})});
+    var cr=CUP_ROUNDS.filter(function(c){return c.after===k+1;})[0];
+    if(cr){
+      var ties=[],byes=[],drawn;
+      if(alive===null){drawn=shuffle(teams.map(function(t,i){return i;}),rng);byes=drawn.slice(8);drawn=drawn.slice(0,8);}
+      else drawn=shuffle(alive,rng);
+      for(i=0;i<drawn.length;i+=2)ties.push(playMatch(teams,xi,drawn[i],drawn[i+1],rng,cr.name==="Final",true));
+      alive=byes.concat(ties.map(function(t){return t.winner;}));
+      events.push({type:"cup",name:cr.name,ties:ties,byes:byes});
+    }
+  });
+  return {teams:teams,events:events,strength:us};
+}
+function tableAt(season,ptr){
+  var rows=season.teams.map(function(t,i){return {i:i,name:t.name,user:t.user,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0,form:[]};});
+  for(var e=0;e<ptr;e++){var ev=season.events[e];if(ev.type!=="league")continue;
+    ev.matches.forEach(function(m){var H=rows[m.h],A=rows[m.a];H.p++;A.p++;H.gf+=m.hg;H.ga+=m.ag;A.gf+=m.ag;A.ga+=m.hg;
+      if(m.hg>m.ag){H.w++;A.l++;H.pts+=3;H.form.push("W");A.form.push("L");}
+      else if(m.hg<m.ag){A.w++;H.l++;A.pts+=3;A.form.push("W");H.form.push("L");}
+      else{H.d++;A.d++;H.pts++;A.pts++;H.form.push("D");A.form.push("D");}});}
+  rows.sort(function(a,b){return b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.name.localeCompare(b.name);});
+  return rows;
+}
+if(typeof module!=="undefined")module.exports={PLAYERS:PLAYERS,genQuestions:genQuestions,resolveName:resolveName,suggest:suggest,checkAnswer:checkAnswer,buildSeason:buildSeason,tableAt:tableAt,SLOTS:SLOTS,hashStr:hashStr,strength:strength};
+</script>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s);};
+var store={get:function(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function pad(n){return (n<10?"0":"")+n;}
+var now=new Date();
+var dateKey=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+var issueNo=Math.max(1,Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,10,29))/864e5)+1);
+$("#issueNo").textContent=issueNo;
+$("#issueDate").textContent=now.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+var SKEY="dailyxi:"+dateKey;
+var QTIME=20000;
+
+function tickCountdown(){var n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.floor((m-n)/1000));
+  $("#countdown").textContent=pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);}
+tickCountdown();setInterval(tickCountdown,1000);
+
+/* ---------- pitch ---------- */
+var LINES='<svg class="lines" viewBox="0 0 68 105" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="var(--chalk)" stroke-width=".45"><rect x="1.5" y="1.5" width="65" height="102"/><line x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle cx="34" cy="52.5" r="9.15"/><rect x="13.84" y="1.5" width="40.32" height="16.5"/><rect x="24.84" y="1.5" width="18.32" height="5.5"/><path d="M26.69 18 A9.15 9.15 0 0 0 41.31 18"/><rect x="13.84" y="87" width="40.32" height="16.5"/><rect x="24.84" y="98" width="18.32" height="5.5"/><path d="M26.69 87 A9.15 9.15 0 0 1 41.31 87"/></g><g fill="var(--chalk)"><circle cx="34" cy="52.5" r=".6"/><circle cx="34" cy="12.5" r=".5"/><circle cx="34" cy="92.5" r=".5"/></g></svg>';
+function surname(n){var t=n.split(" ");return t.length>1?t.slice(1).join(" "):n;}
+function renderPitch(el,answers,current){
+  var h=LINES;
+  SLOTS.forEach(function(s,i){
+    var a=answers&&answers[i],cls="pos",inner="";
+    if(a&&a.p){cls+=" filled"+(a.p.r>=90?" star":"");inner='<span class="pname">'+esc(surname(a.p.n))+'</span><span class="prate">'+a.p.r+'</span>';}
+    else if(a&&a.done){cls+=" miss";inner='<span class="pname">Trialist</span><span class="prate">'+TRIALIST+'</span>';}
+    else if(i===current){cls+=" now";inner='<span class="pname">'+s.label+'</span>';}
+    else inner='<span class="pname" style="opacity:.75">'+s.label+'</span>';
+    h+='<div class="'+cls+'" style="left:'+s.x+'%;top:'+s.y+'%"><span class="shirt">'+s.num+'</span>'+inner+'</div>';
+  });
+  el.innerHTML=h;
+}
+renderPitch($("#pitchIntro"),null,-1);
+
+/* ---------- session ---------- */
+var S=null,timer=null,sel=-1,suggList=[];
+function show(id){["intro","quiz","result"].forEach(function(s){$("#scr-"+s).hidden=(s!==id);});window.scrollTo(0,0);}
+function xiOf(){return S.answers.map(function(a,i){return a.p?{pos:a.p.pos,r:a.p.r,n:a.p.n}:{pos:SLOTS[i].pos,r:TRIALIST,n:"Trialist"};});}
+function usedIds(){return S.answers.filter(function(a){return a.p;}).map(function(a){return a.p.id;});}
+function save(){
+  if(!S||S.mode!=="daily")return;
+  store.set(SKEY,{answers:S.answers.map(function(a){return {pid:a.p?a.p.id:null,done:!!a.done,guess:a.guess||""};}),idx:S.idx,startedAt:S.startedAt,phase:S.phase,seasonPtr:S.seasonPtr,teamName:S.teamName});
+}
+function newSession(mode,seed){
+  S={mode:mode,seed:seed,qs:genQuestions(seed),answers:SLOTS.map(function(){return {p:null,done:false};}),idx:0,startedAt:null,phase:"q",seasonPtr:0,season:null,
+     teamName:store.get("dailyxi:team")||"Daily XI FC"};
+  $("#modeLabel").textContent=mode==="daily"?"Daily challenge":"Practice round";
+}
+function startDaily(){newSession("daily",hashStr("dailyxi-"+dateKey));show("quiz");beginQuestion();}
+function startPractice(){newSession("practice",(Math.random()*4294967296)>>>0);show("quiz");beginQuestion();}
+
+function beginQuestion(startedAt){
+  var q=S.qs[S.idx];
+  S.phase="q";S.startedAt=startedAt||Date.now();save();
+  $("#qPlay").hidden=false;$("#qReveal").hidden=true;
+  $("#qEyebrow").textContent="Question "+(S.idx+1)+" of 11 · No. "+q.slot.num+" shirt · "+q.slot.label;
+  $("#qText").innerHTML="Name a "+POSN[q.slot.pos]+" "+q.crit.html+".";
+  var inp=$("#answerInput");inp.value="";closeSugg();$("#feedback").textContent="";$("#feedback").className="feedback";
+  updateLive();
+  inp.focus({preventScroll:true});
+  clearInterval(timer);timer=setInterval(tick,100);tick();
+}
+function tick(){
+  var rem=QTIME-(Date.now()-S.startedAt),secs=Math.max(0,Math.ceil(rem/1000)),low=rem<=5000;
+  $("#clock").textContent=secs;$("#clock").classList.toggle("low",low);
+  $("#bar").classList.toggle("low",low);
+  $("#barFill").style.transform="scaleX("+Math.max(0,rem/QTIME)+")";
+  if(rem<=0)finish(null,"time");
+}
+function updateLive(){
+  renderPitch($("#pitchQuiz"),S.answers,S.phase==="q"?S.idx:-1);
+  var got=S.answers.filter(function(a){return a.p;}).length,done=S.answers.filter(function(a){return a.done;});
+  $("#signedCount").textContent=got+"/11";
+  var rs=S.answers.filter(function(a){return a.done;}).map(function(a){return a.p?a.p.r:TRIALIST;});
+  $("#liveOvr").textContent=rs.length?Math.round(mean(rs)):"—";
+}
+function finish(player,reason){
+  if(S.phase!=="q")return;
+  clearInterval(timer);
+  var q=S.qs[S.idx],a=S.answers[S.idx];
+  a.p=player;a.done=true;S.phase="reveal";S.startedAt=null;save();
+  closeSugg();updateLive();
+  var others=usedIds();
+  var best=q.valid.filter(function(p){return others.indexOf(p.id)<0||(player&&p.id===player.id);}).filter(function(p){return !player||p.id!==player.id;}).slice(0,3);
+  var h="";
+  if(player){
+    h+='<div class="verdict ok">Signed</div>';
+    h+='<div class="pcard"><div class="rating'+(player.r>=90?" t90":"")+'">'+player.r+'</div><div><div class="nm">'+esc(player.n)+'</div><div class="meta">No. '+q.slot.num+' · '+q.slot.label+' · '+esc(nat(player))+'</div></div></div>';
+    if(best.length&&best[0].r>player.r)h+='<div class="alts">Higher-rated answers: '+best.filter(function(p){return p.r>player.r;}).map(function(p){return "<b>"+esc(p.n)+"</b> ("+p.r+")";}).join(", ")+'</div>';
+    else h+='<div class="alts">That was the best available answer.</div>';
+  }else{
+    h+='<div class="verdict miss">'+(reason==="time"?"Time's up":"Passed")+'</div>';
+    h+='<div class="pcard"><div class="rating trial">'+TRIALIST+'</div><div><div class="nm">Trialist</div><div class="meta">No. '+q.slot.num+' · '+q.slot.label+' · on a one-week trial</div></div></div>';
+    h+='<div class="alts">'+(best.length?'You could have signed: '+best.map(function(p){return "<b>"+esc(p.n)+"</b> ("+p.r+")";}).join(", "):'Every listed answer was already in your XI.')+'</div>';
+  }
+  h+='<div><button class="btn" id="btnNextQ">'+(S.idx===10?"See your XI":"Next question")+'</button></div>';
+  $("#qReveal").innerHTML=h;$("#qPlay").hidden=true;$("#qReveal").hidden=false;
+  $("#btnNextQ").addEventListener("click",nextQ);$("#btnNextQ").focus({preventScroll:true});
+}
+function nat(p){var n=NATS[p.nat]||p.nat;return n.replace(/^the /,"").replace(/^\w/,function(c){return c.toUpperCase();});}
+function nextQ(){
+  if(S.idx<10){S.idx++;beginQuestion();}
+  else{S.phase="done";save();showResult();}
+}
+
+/* ---------- input + suggestions ---------- */
+var inp=$("#answerInput"),ul=$("#sugg");
+function closeSugg(){ul.hidden=true;ul.innerHTML="";sel=-1;suggList=[];inp.setAttribute("aria-expanded","false");}
+function renderSugg(){
+  suggList=suggest(inp.value,7);
+  if(!suggList.length){closeSugg();return;}
+  var q=norm(inp.value);
+  ul.innerHTML=suggList.map(function(p,i){var nm=esc(p.n);return '<li role="option" id="sg'+i+'" aria-selected="'+(i===sel)+'" data-i="'+i+'">'+nm+'</li>';}).join("");
+  ul.hidden=false;inp.setAttribute("aria-expanded","true");
+}
+inp.addEventListener("input",function(){sel=-1;renderSugg();$("#feedback").textContent="";});
+inp.addEventListener("keydown",function(e){
+  if(ul.hidden)return;
+  if(e.key==="ArrowDown"){e.preventDefault();sel=Math.min(suggList.length-1,sel+1);renderSugg();}
+  else if(e.key==="ArrowUp"){e.preventDefault();sel=Math.max(-1,sel-1);renderSugg();}
+  else if(e.key==="Escape"){closeSugg();}
+});
+ul.addEventListener("mousedown",function(e){var li=e.target.closest("li");if(!li)return;e.preventDefault();var p=suggList[+li.dataset.i];inp.value=p.n;closeSugg();attempt(p);});
+document.addEventListener("click",function(e){if(!e.target.closest(".field"))closeSugg();});
+$("#answerForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!S||S.phase!=="q")return;
+  if(sel>=0&&suggList[sel]){var p=suggList[sel];inp.value=p.n;closeSugg();attempt(p);return;}
+  var r=resolveName(inp.value);
+  if(r.player){closeSugg();attempt(r.player);}
+  else if(r.ambiguous){bad("Which one? "+r.ambiguous.slice(0,5).map(function(p){return p.n;}).join(", ")+".");}
+  else if(inp.value.trim())bad("We don't have \""+inp.value.trim()+"\" in the player pool. Check the spelling or try someone else.");
+});
+function bad(msg){var f=$("#feedback");f.textContent=msg;f.className="feedback bad";inp.select();}
+function attempt(p){
+  var r=checkAnswer(S.qs[S.idx],p,usedIds());
+  if(r.ok)finish(p,"ok");else bad(r.msg);
+}
+$("#btnSkip").addEventListener("click",function(){if(S&&S.phase==="q")finish(null,"pass");});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&S&&S.phase==="reveal"&&document.activeElement!==inp&&!$("#qReveal").hidden&&!e.target.closest("button")){nextQ();}});
+
+/* ---------- results ---------- */
+function showResult(){
+  show("result");
+  var xi=xiOf(),st=strength(xi);
+  $("#teamName").value=S.teamName;
+  $("#ovrBig").textContent=Math.round(st.ovr);
+  $("#ovrBig").className="rating"+(st.ovr>=90?" t90":"");
+  var got=S.answers.filter(function(a){return a.p;}).length;
+  $("#correctLine").textContent=got+" of 11 signed";
+  $("#attV").textContent=Math.round(st.att);$("#midV").textContent=Math.round(st.mid);$("#defV").textContent=Math.round(st.def);
+  renderPitch($("#pitchResult"),S.answers,-1);
+  $("#sheet").innerHTML=SLOTS.map(function(s,i){var a=S.answers[i];
+    return '<tr><td class="no">'+s.num+'</td><td class="slot">'+s.label+'</td><td'+(a.p?'':' class="trial"')+'>'+(a.p?esc(a.p.n):"Trialist")+'<div class="small">'+esc(S.qs[i].crit.plain.replace(/^has /,""))+'</div></td><td class="r">'+(a.p?a.p.r:TRIALIST)+'</td></tr>';}).join("");
+  $("#btnAgain").hidden=S.mode!=="practice";
+  $("#shareText").hidden=true;$("#copyMsg").textContent="";
+  S.season=buildSeason(xi,S.teamName,S.seed);
+  if(S.seasonPtr>0){$("#btnKick").hidden=true;$("#season").hidden=false;renderSeason();}
+  else{$("#btnKick").hidden=false;$("#season").hidden=true;}
+}
+$("#teamName").addEventListener("change",function(){
+  var v=this.value.trim()||"Daily XI FC";this.value=v;S.teamName=v;store.set("dailyxi:team",v);save();
+  if(S.season){S.season.teams[0].name=v;if(!$("#season").hidden)renderSeason();}
+});
+$("#btnKick").addEventListener("click",function(){
+  S.seasonPtr=0;$("#btnKick").hidden=true;$("#season").hidden=false;advance(1);
+  $("#season").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+});
+$("#btnAgain").addEventListener("click",startPractice);
+
+function shareText(){
+  var xi=xiOf(),st=strength(xi),got=S.answers.filter(function(a){return a.p;}).length;
+  var grid=S.answers.map(function(a){return a.p?(a.p.r>=90?"🟨":"🟩"):"🟥";}).join("");
+  var t=(S.mode==="daily"?"Daily XI #"+issueNo:"Daily XI practice")+" · "+got+"/11 · Rated "+Math.round(st.ovr)+"\n"+grid;
+  if(S.season&&S.seasonPtr>0){
+    var done=S.seasonPtr>=S.season.events.length,rows=tableAt(S.season,S.seasonPtr),pos=rows.findIndex(function(r){return r.user;})+1;
+    t+="\n"+(done?"Finished ":"Currently ")+ordinal(pos)+" · "+rows[pos-1].pts+" pts · Cup: "+cupStatus().short;
+  }
+  return t;
+}
+$("#btnCopy").addEventListener("click",function(){
+  var t=shareText(),ta=$("#shareText");ta.value=t;
+  var msg=$("#copyMsg");
+  try{navigator.clipboard.writeText(t).then(function(){msg.textContent="Copied.";ta.hidden=true;},function(){ta.hidden=false;ta.select();msg.textContent="Select the text below and copy it.";});}
+  catch(e){ta.hidden=false;ta.select();msg.textContent="Select the text below and copy it.";}
+});
+
+/* ---------- season ---------- */
+var tab="table";
+function ordinal(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
+function advance(n){
+  var ev=S.season.events;
+  S.seasonPtr=Math.min(ev.length,n===Infinity?ev.length:S.seasonPtr+n);
+  save();renderSeason();
+}
+$("#btnNext").addEventListener("click",function(){advance(1);});
+$("#btnEnd").addEventListener("click",function(){advance(Infinity);});
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){tab=b.dataset.tab;renderSeason();});});
+
+function cupStatus(){
+  var ev=S.season.events.slice(0,S.seasonPtr).filter(function(e){return e.type==="cup";});
+  if(!ev.length)return {long:"Not started",short:"not started"};
+  for(var i=0;i<ev.length;i++){
+    var e=ev[i],tie=e.ties.filter(function(t){return t.h===0||t.a===0;})[0];
+    if(tie&&tie.winner!==0)return {long:e.name==="Final"?"Runners-up":"Out: "+e.name.replace(/s$/,""),short:e.name==="Final"?"runners-up":"out in the "+e.name.replace(/s$/,"").toLowerCase()};
+    if(tie&&e.name==="Final")return {long:"Winners",short:"🏆 winners"};
+  }
+  var last=ev[ev.length-1];
+  return {long:"Through "+last.name.replace(/s$/,"").toLowerCase(),short:"still in"};
+}
+function userMatches(upto){
+  var out=[];
+  S.season.events.forEach(function(e,idx){
+    var played=idx<upto;
+    if(e.type==="league")e.matches.forEach(function(m){if(m.h===0||m.a===0)out.push({e:e,m:m,played:played,label:"MD "+e.md});});
+    else if(played)e.ties.forEach(function(m){if(m.h===0||m.a===0)out.push({e:e,m:m,played:true,label:e.name==="Preliminary round"?"Cup PR":e.name==="Round of 16"?"Cup R16":e.name==="Quarter-finals"?"Cup QF":e.name==="Semi-finals"?"Cup SF":"Final",cup:true});});
+  });
+  return out;
+}
+function squadStats(){
+  var xi=xiOf(),st=xi.map(function(x){return {g:0,a:0};});
+  userMatches(S.seasonPtr).forEach(function(u){if(u.played&&u.m.ug)u.m.ug.forEach(function(g){st[g.s].g++;if(g.a!==null)st[g.a].a++;});});
+  return st;
+}
+function renderSeason(){
+  var sea=S.season,ev=sea.events,ptr=S.seasonPtr,done=ptr>=ev.length;
+  var cur=ev[Math.max(0,ptr-1)],nextEv=ev[ptr];
+  var mdPlayed=ev.slice(0,ptr).filter(function(e){return e.type==="league";}).length;
+  $("#seasonTitle").textContent=sea.teams[0].name+" · Season "+(S.mode==="daily"?"#"+issueNo:"(practice)");
+  $("#progress").innerHTML=done?"<b>Full time</b> · season complete":"Matchday <b>"+mdPlayed+"</b> of 38"+(nextEv?" · next: "+(nextEv.type==="cup"?nextEv.name:"MD "+nextEv.md):"");
+  $("#btnNext").disabled=done;$("#btnEnd").disabled=done;
+  $("#btnNext").textContent=nextEv&&nextEv.type==="cup"?"Play cup "+(nextEv.name==="Final"?"final":"round"):"Next matchday";
+
+  var rows=tableAt(sea,ptr),me=rows.findIndex(function(r){return r.user;}),r=rows[me];
+  var stats=squadStats(),xi=xiOf(),top=-1;stats.forEach(function(s,i){if(top<0||s.g>stats[top].g)top=i;});
+  var cs=cupStatus();
+  $("#summary").innerHTML=
+    '<div><div class="k">League position</div><div class="v">'+(r.p?ordinal(me+1):"—")+'</div></div>'+
+    '<div><div class="k">Points</div><div class="v">'+r.pts+'</div></div>'+
+    '<div><div class="k">W–D–L</div><div class="v">'+r.w+'–'+r.d+'–'+r.l+'</div></div>'+
+    '<div><div class="k">Cup</div><div class="v">'+esc(cs.long)+'</div></div>'+
+    '<div><div class="k">Top scorer</div><div class="v">'+(top>=0&&stats[top].g?esc(surname(xi[top].n))+' '+stats[top].g:"—")+'</div></div>';
+  if(done){
+    var verdict=me===0?"Champions!":me<4?"Top-four finish":me>=17?"Relegated":"Mid-table finish";
+    $("#verdictBox").innerHTML='<div class="k">Final verdict</div><div class="v">'+verdict+(cs.long==="Winners"?" + cup winners":"")+'</div>';
+  }
+  $("#verdictBox").hidden=!done;
+  document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===tab?"true":"false");});
+  var p=$("#panel");
+  if(tab==="table"){
+    p.innerHTML='<div class="scroll"><table class="tbl"><thead><tr><th class="l">#</th><th class="l">Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th class="l">Form</th></tr></thead><tbody>'+
+      rows.map(function(t,i){var cls=(t.user?"you ":"")+(i===0?"champ":i<4?"euro":i>=17?"drop":"");var gd=t.gf-t.ga;
+        return '<tr class="'+cls+'"><td class="pos-n l">'+(i+1)+'</td><td class="l club">'+esc(t.name)+'</td><td>'+t.p+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+t.gf+'</td><td>'+t.ga+'</td><td>'+(gd>0?"+":"")+gd+'</td><td class="pts">'+t.pts+'</td><td class="l"><span class="form">'+t.form.slice(-5).map(function(f){return '<span class="chip '+f+'">'+f+'</span>';}).join("")+'</span></td></tr>';}).join("")+
+      '</tbody></table></div><div class="legend"><span><i style="background:var(--accent)"></i>Champions</span><span><i style="background:var(--good)"></i>Top four</span><span><i style="background:var(--bad)"></i>Relegation</span></div>';
+  }else if(tab==="fixtures"){
+    var list=userMatches(ptr);
+    p.innerHTML='<div class="fixtures">'+list.map(function(u){var m=u.m,home=m.h===0,opp=sea.teams[home?m.a:m.h].name;
+      if(!u.played)return '<div class="fx pending"><span class="md">'+u.label+'</span><span class="ha">'+(home?"H":"A")+'</span><span>'+esc(opp)+'</span><span class="sc">–</span><span></span></div>';
+      var us=home?m.hg:m.ag,them=home?m.ag:m.hg,res=u.cup?(m.winner===0?"W":"L"):(us>them?"W":us<them?"L":"D");
+      var extra=m.pens?" (pens "+(home?m.pens[0]+"–"+m.pens[1]:m.pens[1]+"–"+m.pens[0])+")":m.et?" (aet)":"";
+      var gs=m.ug&&m.ug.length?m.ug.map(function(g){return surname(xi[g.s].n);}).join(", "):"";
+      return '<div class="fx'+(u.cup?" cup":"")+'"><span class="md">'+u.label+'</span><span class="ha">'+(u.e.name==="Final"?"N":home?"H":"A")+'</span><span>'+esc(opp)+'<span class="small">'+extra+'</span></span><span class="sc">'+us+'–'+them+'</span><span class="chip '+res+'">'+res+'</span>'+(gs?'<span class="gs">⚽ '+esc(gs)+'</span>':'')+'</div>';}).join("")+'</div>';
+  }else if(tab==="cup"){
+    var cups=ev.slice(0,ptr).filter(function(e){return e.type==="cup";});
+    if(!cups.length){p.innerHTML='<div class="empty">The cup draw takes place after matchday 4. Eight clubs play a preliminary round, then the last 16 go straight to a single-leg knockout with a neutral final.</div>';}
+    else p.innerHTML='<div class="cup-rounds">'+cups.map(function(c){
+      return '<div class="cup-round"><h3>'+c.name+'</h3>'+c.ties.map(function(t){
+        var you=t.h===0||t.a===0,hw=t.winner===t.h;
+        var note=t.pens?"Won "+Math.max(t.pens[0],t.pens[1])+"–"+Math.min(t.pens[0],t.pens[1])+" on penalties":t.et?"After extra time":"";
+        return '<div class="tie'+(you?" you":"")+'"><span class="'+(hw?"w":"lo")+'">'+esc(sea.teams[t.h].name)+'</span><span class="'+(hw?"w":"lo")+'">'+t.hg+'</span><span class="'+(!hw?"w":"lo")+'">'+esc(sea.teams[t.a].name)+'</span><span class="'+(!hw?"w":"lo")+'">'+t.ag+'</span>'+(note?'<span class="note">'+note+'</span>':'')+'</div>';}).join("")+
+        (c.byes&&c.byes.length?'<div class="small">Byes: '+c.byes.map(function(b){return esc(sea.teams[b].name);}).join(", ")+'</div>':'')+'</div>';}).join("")+'</div>';
+  }else{
+    p.innerHTML='<div class="scroll"><table class="tbl"><thead><tr><th class="l">No.</th><th class="l">Player</th><th class="l">Pos</th><th>Rating</th><th>Goals</th><th>Assists</th></tr></thead><tbody>'+
+      SLOTS.map(function(s,i){return '<tr><td class="l pos-n">'+s.num+'</td><td class="l">'+esc(xi[i].n)+'</td><td class="l">'+s.label+'</td><td>'+xi[i].r+'</td><td class="pts">'+stats[i].g+'</td><td>'+stats[i].a+'</td></tr>';}).join("")+
+      '</tbody></table></div>';
+  }
+}
+
+/* ---------- boot ---------- */
+$("#btnStart").addEventListener("click",startDaily);
+$("#btnPractice").addEventListener("click",startPractice);
+(function boot(){
+  var saved=store.get(SKEY);
+  if(!saved)return;
+  newSession("daily",hashStr("dailyxi-"+dateKey));
+  S.answers=saved.answers.map(function(a){return {p:a.pid!==null?PLAYERS[a.pid]:null,done:a.done};});
+  S.idx=saved.idx||0;S.seasonPtr=saved.seasonPtr||0;if(saved.teamName)S.teamName=saved.teamName;
+  if(saved.phase==="done"){S.phase="done";showResult();return;}
+  show("quiz");
+  if(saved.phase==="reveal"){S.phase="q";finishReplay();return;}
+  var el=saved.startedAt?Date.now()-saved.startedAt:QTIME;
+  if(el>=QTIME){S.phase="q";S.startedAt=saved.startedAt||0;finish(null,"time");}
+  else beginQuestion(saved.startedAt);
+  function finishReplay(){var a=S.answers[S.idx];var p=a.p;a.done=false;a.p=null;finish(p,p?"ok":"pass");}
+})();
+})();
+</script>
+
+</body></html>
